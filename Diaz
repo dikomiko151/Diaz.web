@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diaz Fırsatlar</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Diaz - Araç Fırsatları</h1>
+
+<div class="filters">
+  <label>Bütçe Min:</label>
+  <input type="number" id="minPrice" value="1000000">
+  <label>Bütçe Max:</label>
+  <input type="number" id="maxPrice" value="5000000">
+  <label>Fırsat %:</label>
+  <input type="number" id="discount" value="10">
+  <button onclick="filterListings()">Listele</button>
+</div>
+
+<ul id="listings"></ul>
+
+<script src="app.js"></script>
+</body>
+</html>body {
+  font-family: Arial, sans-serif;
+  margin: 20px;
+  background-color: #f9f9f9;
+}
+
+h1 {
+  color: #1a73e8;
+  text-align: center;
+}
+
+.filters {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+  margin-bottom: 20px;
+}
+
+input {
+  padding: 5px;
+  width: 200px;
+  text-align: center;
+}
+
+button {
+  background-color: #1a73e8;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+ul {
+  list-style: none;
+  padding: 0;
+}
+
+li {
+  background-color: white;
+  border: 1px solid #ccc;
+  margin: 8px auto;
+  padding: 10px;
+  width: 80%;
+  box-shadow: 0px 2px 4px rgba(0,0,0,0.1);
+}// Demo ilan verileri
+let listings = [
+  { make:"BMW", model:"320i", year:2021, km:50000, price:1200000, url:"#", discount:15 },
+  { make:"Mercedes", model:"C200", year:2020, km:40000, price:1300000, url:"#", discount:12 },
+  { make:"Audi", model:"A3", year:2022, km:30000, price:1500000, url:"#", discount:20 }
+];
+
+function filterListings() {
+  let min = parseInt(document.getElementById('minPrice').value);
+  let max = parseInt(document.getElementById('maxPrice').value);
+  let discount = parseInt(document.getElementById('discount').value);
+
+  let filtered = listings.filter(l => l.price >= min && l.price <= max && l.discount >= discount);
+
+  let listEl = document.getElementById('listings');
+  listEl.innerHTML = "";
+
+  if (filtered.length === 0) {
+    listEl.innerHTML = "<li>Uygun araç bulunamadı.</li>";
+    return;
+  }
+
+  filtered.forEach(l => {
+    let li = document.createElement('li');
+    li.innerHTML = `
+      <b>${l.make} ${l.model}</b><br>
+      Yıl: ${l.year} | ${l.km} km | Fiyat: ${l.price.toLocaleString()} TL | Fırsat: ${l.discount}%<br>
+      <a href="${l.url}" target="_blank">İlanı Aç</a>
+    `;
+    listEl.appendChild(li);
+  });
+
+  // E-posta bildirimi simülasyonu
+  alert("Yeni fırsat bulundu! E-posta: Haribukalibu@gmail.com");
+}
